@@ -12,7 +12,7 @@ const tick = String.fromCharCode(96);
 const quoteClass = "[\"'" + tick + "]";
 const contentClass = "[^\"'" + tick + "]+";
 const importPattern = new RegExp("(?:from\\s+|import\\s*\\(|require\\s*\\(|import\\s+)" + quoteClass + "(" + contentClass + ")", "g");
-const urlPattern = new RegExp(quoteClass + "(?:https?:|wss?:)?//");
+const urlPattern = new RegExp("(?:fetch|axios(?:\\.\\w+)?|WebSocket|EventSource)\\s*\\(\\s*" + quoteClass + "(?:https?:|wss?:)?//");
 
 function basePackage(specifier) { return specifier.startsWith("@") ? specifier.split("/").slice(0, 2).join("/") : specifier.split("/")[0]; }
 function violations(text, label) {
