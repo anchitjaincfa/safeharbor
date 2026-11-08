@@ -13,7 +13,7 @@ google_api:["AIza","A".repeat(35)].join(""),google_oauth:["GOCSPX","A".repeat(24
 aws_access:["AKIA","A".repeat(16)].join(""),github:["ghp","A".repeat(36)].join("_"),stripe:["sk","test","A".repeat(24)].join("_"),
 anthropic:["sk","ant","A".repeat(24)].join("-"),generic_sk:["sk","proj","A".repeat(24)].join("-"),slack:["xoxb","1".repeat(24)].join("-"),
 provider_env:["PROVIDER","TOKEN=not-real"].join("_"),google_env:["GOOGLE","SECRET=not-real"].join("_"),
-credential_url:["postgresql://user",":pass","@db.example/app"].join("")
+credential_url:["postgresql",":","//","user",":","pass","@","db.example/app"].join("")
 };
 for(const [name,re] of checks){if(!re.test(samples[name]))throw new Error("secret tripwire did not fire: "+name)}
 if(hits.length){console.error("Potential secrets: "+hits.join(", "));process.exit(1)}console.log("secret scan and "+checks.length+" tripwires passed");
