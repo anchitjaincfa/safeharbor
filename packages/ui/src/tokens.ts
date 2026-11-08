@@ -1,1 +1,1 @@
-export const tokens={colors:{ink:"#13221d",harbor:"#14775a",mint:"#c8ffe5",sand:"#f1efe8"},radius:{sm:10,md:16,lg:24}} as const;
+export const tokens={colors:{ink:"#10211b",harbor:"#0c6b50",mint:"#b9f6d8",sand:"#f4f1e9",paper:"#fcfbf7",line:"#d8ded8",amber:"#e3a93b",danger:"#c94c4c"},radius:{sm:10,md:16,lg:24,xl:32,pill:999},shadow:{sm:"0 8px 30px rgba(16,33,27,.08)",lg:"0 28px 80px rgba(7,60,48,.16)"}} as const;
