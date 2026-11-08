@@ -5,3 +5,5 @@ M1 freezes the values imported by every vertical: creator ownership; delegation 
 After merge, vertical agents may not edit `packages/contracts`. Requested changes go through an integration change note and serial review.
 
 Every policy decision is deny-by-default where state is missing. Capabilities may become actionable only from `available` or `planned_evidenced`; prohibited, gated, region-limited, and not-evaluated states never expose a US-alpha action.
+
+Dependency graph is locked in GitHub Actions and validated from the PR head.
