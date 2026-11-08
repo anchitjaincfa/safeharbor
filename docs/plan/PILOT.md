@@ -9,7 +9,7 @@
 
 ## Data handling
 
-Before the production data plane exists, preparation is browser-local or uses a separate encrypted pilot store with signed consent, named access, a short retention period, and written deletion confirmation. No provider connector is used. Originals are not emailed or placed in evidence packets.
+The real-incident cohort and any pilot store cannot start until every “before real creator data” item in LEGAL_GATES.md is complete. Before the production data plane exists, preparation is browser-local or uses a separate encrypted pilot store with signed consent, named access, a short retention period, and written deletion confirmation. No provider connector is used. Originals are not emailed or placed in evidence packets.
 
 ## Measures
 
