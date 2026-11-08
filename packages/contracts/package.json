@@ -1,0 +1,21 @@
+{
+  "name": "@safeharbor/contracts",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./capabilities": "./src/capabilities.ts",
+    "./claims": "./src/claims.ts",
+    "./policy": "./src/policy.ts",
+    "./seeds": "./src/seeds.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "@types/node": "24.10.0"
+  }
+}
