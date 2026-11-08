@@ -12,7 +12,8 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "check:demo": "node scripts/check-demo-boundary.mjs",
-    "check:secrets": "node scripts/check-secrets.mjs"
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:claims": "node --experimental-strip-types scripts/check-claims.mjs"
   },
   "engines": {
     "node": "22.x"
