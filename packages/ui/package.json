@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "exports": {
-    "./tokens": "./src/tokens.ts"
+    "./tokens": "./src/tokens.ts",
+    "./components": "./src/components.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
