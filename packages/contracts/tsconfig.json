@@ -3,5 +3,8 @@
   "include": [
     "src/**/*.ts",
     "tests/**/*.ts"
-  ]
+  ],
+  "compilerOptions": {
+    "allowImportingTsExtensions": true
+  }
 }
