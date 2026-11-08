@@ -1,0 +1,4 @@
+export const bannedClaimFragments=["back up your youtube","back up your tiktok","back up your instagram","recover your channel","recover your account","proof of ownership","legally admissible","court-ready","zero-knowledge","e2ee","guaranteed","official partner"] as const;
+export function claimViolations(value:string){const normalized=value.toLowerCase();return bannedClaimFragments.filter(fragment=>normalized.includes(fragment))}
+export function assertClaims(values:Iterable<string>){const failures=[...values].flatMap(value=>claimViolations(value).map(fragment=>({fragment,value})));if(failures.length)throw new Error("prohibited claims: "+failures.map(f=>f.fragment).join(", "))}
+export const evidenceDisclaimer="A timestamp can attest that SafeHarbor observed these bytes by a stated time. It does not establish authorship, copyright, or ownership.";

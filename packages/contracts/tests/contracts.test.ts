@@ -1,0 +1,15 @@
+import test from "node:test";import assert from "node:assert/strict";import {accessDecision,assertRegistryFresh,billingTransition,canRenderAction,capabilityRegistry,claimViolations,derivedRetention,evidenceEligible,lockdownTransition,mayPublishToProviderAfterIncident,strictestRetention} from "../src/index.ts";
+test("provider media backup actions never render",()=>{for(const r of capabilityRegistry.filter(r=>r.capability==="audiovisual_api_backup"))assert.equal(canRenderAction(r),false)});
+test("Instagram is not evaluated and has no flow",()=>{for(const r of capabilityRegistry.filter(r=>r.provider==="instagram")){assert.equal(r.status,"not_evaluated");assert.equal(canRenderAction(r),false)}});
+test("registry is fresh at contract freeze",()=>assert.doesNotThrow(()=>assertRegistryFresh("2026-11-07")));
+test("provider taint is strictest",()=>assert.equal(strictestRetention(["creator_supplied","provider_api"]),"provider_api"));
+test("derived provider data inherits deletion",()=>assert.equal(derivedRetention([{class:"creator_supplied",basis:"contract"},{class:"provider_api",basis:"provider_terms_ttl",deleteBy:"2026-11-14"}]).deleteBy,"2026-11-14"));
+test("stale provider evidence is refused",()=>assert.equal(evidenceEligible({class:"provider_api",basis:"provider_terms_ttl",refreshBy:"2026-11-06"},"2026-11-07"),false));
+test("claims tripwire",()=>assert.deepEqual(claimViolations("Official partner with proof of ownership"),["proof of ownership","official partner"]));
+test("creator new device delays export",()=>assert.equal(accessDecision({role:"creator_owner",scope:"export",security:"normal",billing:"active",device:"new_or_changed",now:"2026-11-07",creatorApproved:true}),"delay"));
+test("agency is frozen in lockdown",()=>assert.equal(accessDecision({role:"agency_delegate",scope:"metadata",security:"lockdown",billing:"active",device:"aged_enrolled",now:"2026-11-07",creatorApproved:true}),"deny"));
+test("recovery delegate is view-only in lockdown",()=>assert.equal(accessDecision({role:"recovery_delegate",scope:"metadata",security:"lockdown",billing:"active",device:"aged_enrolled",now:"2026-11-07",creatorApproved:true}),"view_only"));
+test("lapsed owner retains export",()=>assert.equal(accessDecision({role:"creator_owner",scope:"export",security:"normal",billing:"lapsed_read_export",device:"aged_enrolled",now:"2026-11-07",creatorApproved:true}),"allow"));
+test("same-provider publication is denied after legitimate termination",()=>assert.equal(mayPublishToProviderAfterIncident("legitimate_termination",true),false));
+test("billing policy preserves 90-day read/export window",()=>{assert.equal(billingTransition("active",30),"lapsed_read_export");assert.equal(billingTransition("active",91),"cold")});
+test("lockdown only unlocks with step-up and delegate",()=>{assert.equal(lockdownTransition("lockdown","unlock",true,false),"lockdown");assert.equal(lockdownTransition("lockdown","unlock",true,true),"normal")});
