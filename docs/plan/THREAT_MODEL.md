@@ -17,7 +17,7 @@ Creator-supplied finished originals, imported archives, manifests, account ident
 | Provider outage | Looks like mass revocation | Cross-tenant failure correlation and alert suppression | Outage fixture creates provider-degraded event |
 | Malicious archive | Parser escape, archive bomb, active content | Direct upload; brokered input; no-network sandbox; entry/ratio/size limits; separate content domain | Egress, ZIP bomb, MIME mismatch fixtures |
 | Recovery scammer | Requests codes through social DMs | In-app verified messages; published no-DM/no-code rule; DMARC reject | Copy/claims test |
-| Billing failure | Deletes creator data | Payment state cannot delete; 90-day creator read/export; notices and takeover | Billing lifecycle property test |
+| Billing failure | Deletes creator data | Payment state cannot delete before day 120; 90-day creator read/export; notices and takeover | Billing lifecycle property test |
 
 ## Trust boundaries
 
@@ -25,4 +25,4 @@ Browser to direct object storage; metadata API to database; broker to isolated p
 
 ## Permanent exclusions
 
-No scraping, provider passwords, one-time codes, government ID storage, face embeddings, cross-tenant deduplication, or same-provider publishing after unresolved enforcement.
+No scraping, provider passwords, one-time codes, government ID storage, face embeddings, cross-tenant deduplication, or same-provider publishing after legitimate termination, or after wrongful enforcement until provider reinstatement.
