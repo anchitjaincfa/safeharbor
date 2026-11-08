@@ -1,0 +1,1 @@
+import Link from"next/link";import styles from"../watch.module.css";export default function Tabs(){return <div className={styles.tabs}><Link href="/watch/connections">Connections</Link><Link href="/watch/capabilities">Capabilities</Link><Link href="/watch/alerts">Alerts</Link><Link href="/watch/activity">Activity</Link></div>}

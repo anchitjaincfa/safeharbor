@@ -1,0 +1,1 @@
+import Link from"next/link";import styles from"../vault.module.css";export default function Tabs(){return <div className={styles.tabs}><Link href="/vault/originals">Originals</Link><Link href="/vault/catalog">Catalog</Link><Link href="/vault/imports">Imports</Link></div>}
