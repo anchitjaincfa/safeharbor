@@ -1,0 +1,1 @@
+export const tokens={colors:{ink:"#13221d",harbor:"#14775a",mint:"#c8ffe5",sand:"#f1efe8"},radius:{sm:10,md:16,lg:24}} as const;

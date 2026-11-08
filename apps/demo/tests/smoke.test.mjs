@@ -1,0 +1,1 @@
+import test from "node:test";import assert from "node:assert/strict";test("demo has no provider secrets",()=>assert.equal(process.env.GOOGLE_CLIENT_SECRET,undefined));

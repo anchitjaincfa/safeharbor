@@ -1,0 +1,1 @@
+import test from "node:test";import assert from "node:assert/strict";test("foundation is credential-free",()=>assert.equal(process.env.PROVIDER_TOKEN,undefined));

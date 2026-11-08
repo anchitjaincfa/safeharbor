@@ -1,0 +1,1 @@
+import type { Metadata } from "next";import "./globals.css";export const metadata:Metadata={title:"SafeHarbor Demo",robots:{index:false,follow:false}};export default function Layout({children}:Readonly<{children:React.ReactNode}>){return <html lang="en"><body><div className="banner">DEMO · SYNTHETIC DATA · NO PROVIDER CONNECTIONS</div>{children}</body></html>}
