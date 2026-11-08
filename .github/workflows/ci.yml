@@ -7,17 +7,17 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
           node-version: 22
-      - run: npm install --ignore-scripts
+          cache: npm
+      - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm test
+      - run: npm run check:demo
+      - run: npm run check:secrets
       - run: npm run build
-      - name: Secret patterns
-        run: |
-          ! git grep -nE '(AIza[0-9A-Za-z_-]{35}|sk_live_[0-9A-Za-z]{20,}|PROVIDER_[A-Z_]+=[^[:space:]]+|GOOGLE_[A-Z_]+=[^[:space:]]+)' -- ':!*.md'

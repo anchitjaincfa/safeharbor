@@ -2,6 +2,7 @@
   "name": "safeharbor",
   "private": true,
   "version": "0.1.0",
+  "packageManager": "npm@10.9.4",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -9,10 +10,12 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present",
+    "check:demo": "node scripts/check-demo-boundary.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": "22.x"
   },
   "devDependencies": {
     "typescript": "7.0.2"

@@ -1,0 +1,20 @@
+name: Generate lockfile
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lockfile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: 22
+      - run: npm install --package-lock-only --ignore-scripts
+      - run: |
+          git config user.name "safeharbor-ci"
+          git config user.email "actions@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "chore: lock cloud dependency graph"
+          git push
