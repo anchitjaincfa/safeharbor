@@ -11,6 +11,7 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
           node-version: 22
+          package-manager-cache: false
       - run: npm install --package-lock-only --ignore-scripts
       - run: |
           git config user.name "safeharbor-ci"
