@@ -5,6 +5,9 @@
     "tests/**/*.ts"
   ],
   "compilerOptions": {
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "types": [
+      "node"
+    ]
   }
 }
