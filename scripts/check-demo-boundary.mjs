@@ -1,1 +1,55 @@
-import fs from"node:fs";import path from"node:path";const root=process.cwd(),demoRoot=path.join(root,"apps/demo");if(!fs.existsSync(demoRoot))throw new Error("apps/demo is required for boundary validation");const roots=[demoRoot,path.join(root,"packages/ui"),path.join(root,"packages/contracts")].filter(fs.existsSync),allowed=new Set(["@safeharbor/ui","@safeharbor/contracts","next","react","react-dom"]),runtime=/\.(ts|tsx|js|jsx|mjs|cjs|mts|cts)$/,ignored=new Set(["node_modules",".next","coverage"]),tick=String.fromCharCode(96),q="["'"+tick+"]",cc="[^"'"+tick+"]+",imp=new RegExp("(?:from\\s+|import\\s*\\(|require\\s*\\(|import\\s+)"+q+"("+cc+")","g"),url=new RegExp(q+"(?:https?:|wss?:)?//"),registry=path.join(root,"packages/contracts/src/capabilities.ts");function base(s){return s.startsWith("@")?s.split("/").slice(0,2).join("/"):s.split("/")[0]}function violations(t,l,f){const o=[];imp.lastIndex=0;for(const m of t.matchAll(imp)){const s=m[1];if(!s.startsWith(".")&&!allowed.has(base(s)))o.push(l+": disallowed import "+s)}if(f!==registry&&url.test(t))o.push(l+": outbound URL");return o}function walk(d,r=true){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?(ignored.has(e.name)||(r&&e.name==="tests")?[]:walk(path.join(d,e.name),false)):[path.join(d,e.name)])}const scanned=roots.flatMap(d=>walk(d)).filter(f=>runtime.test(f));if(!scanned.length)throw new Error("demo boundary scan resolved zero runtime files");const found=scanned.flatMap(f=>violations(fs.readFileSync(f,"utf8"),path.relative(root,f),f));const tw=['import sdk from "@provider/a"','import "@provider/b"','require("@provider/c")','import("@provider/d")',"const u="https://evil.example";fetch(u)","fetch("+tick+"https://evil.example/path"+tick+")","import("+tick+"@provider/sdk"+tick+")",'import net from "node:https"',"navigator.sendBeacon("https://evil.example")",'<img src="https://evil.example/x">'];for(const[i,s]of tw.entries())if(violations(s,"tripwire-"+i,"tripwire").length!==1)throw new Error("demo boundary tripwire "+i+" did not fire");if(found.length){console.error(found.join("\n"));process.exit(1)}console.log("demo/shared boundary scanned "+scanned.length+" files; "+tw.length+" tripwires passed");
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const demoRoot = path.join(root, "apps/demo");
+if (!fs.existsSync(demoRoot)) throw new Error("apps/demo is required for boundary validation");
+const sourceRoots = [demoRoot, path.join(root, "packages/ui"), path.join(root, "packages/contracts")].filter(fs.existsSync);
+const allowed = new Set(["@safeharbor/ui", "@safeharbor/contracts", "next", "react", "react-dom"]);
+const runtime = /\.(ts|tsx|js|jsx|mjs|cjs|mts|cts)$/;
+const ignoredDirectories = new Set(["node_modules", ".next", "coverage"]);
+const tick = String.fromCharCode(96);
+const quoteClass = "[\"'" + tick + "]";
+const contentClass = "[^\"'" + tick + "]+";
+const importPattern = new RegExp("(?:from\\s+|import\\s*\\(|require\\s*\\(|import\\s+)" + quoteClass + "(" + contentClass + ")", "g");
+const urlPattern = new RegExp(quoteClass + "(?:https?:|wss?:)?//");
+const registryPath = path.join(root, "packages/contracts/src/capabilities.ts");
+
+function basePackage(specifier) { return specifier.startsWith("@") ? specifier.split("/").slice(0, 2).join("/") : specifier.split("/")[0]; }
+function violations(text, label, file) {
+  const out = [];
+  importPattern.lastIndex = 0;
+  for (const match of text.matchAll(importPattern)) {
+    const specifier = match[1];
+    if (!specifier.startsWith(".") && !allowed.has(basePackage(specifier))) out.push(label + ": disallowed import " + specifier);
+  }
+  if (file !== registryPath && urlPattern.test(text)) out.push(label + ": outbound URL");
+  return out;
+}
+function walk(dir, isRoot = true) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    if (entry.isDirectory()) {
+      if (ignoredDirectories.has(entry.name) || (isRoot && entry.name === "tests")) return [];
+      return walk(path.join(dir, entry.name), false);
+    }
+    return [path.join(dir, entry.name)];
+  });
+}
+const scanned = sourceRoots.flatMap(dir => walk(dir)).filter(file => runtime.test(file));
+if (scanned.length === 0) throw new Error("demo boundary scan resolved zero runtime files");
+const found = scanned.flatMap(file => violations(fs.readFileSync(file, "utf8"), path.relative(root, file), file));
+const tripwires = [
+  'import sdk from "@provider/a"',
+  'import "@provider/b"',
+  'require("@provider/c")',
+  'import("@provider/d")',
+  'const u="https://evil.example"; fetch(u)',
+  "fetch(" + tick + "https://evil.example/path" + tick + ")",
+  "import(" + tick + "@provider/sdk" + tick + ")",
+  'import net from "node:https"',
+  'navigator.sendBeacon("https://evil.example")',
+  '<img src="https://evil.example/x">',
+];
+for (const [index, sample] of tripwires.entries()) if (violations(sample, "tripwire-" + index, "tripwire").length !== 1) throw new Error("demo boundary tripwire " + index + " did not fire");
+if (found.length) { console.error(found.join("\n")); process.exit(1); }
+console.log("demo/shared boundary scanned " + scanned.length + " files; " + tripwires.length + " tripwires passed");
